@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSIT Blood Bank - Siddartha</title>
+    <style>
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            min-height: 100vh;
+        }
+
+        :root {
+            --primary-color: #e53e3e;
+            --secondary-color: #667eea;
+            --accent-color: #48bb78;
+            --warning-color: #ed8936;
+            --dark-color: #2d3748;
+            --light-color: #f7fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(229, 62, 62, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 2em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo h1 span {
+            font-size: 0.5em;
+            display: block;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .blood-drop {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            animation: drip 2s infinite;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .blood-drop::before {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: white;
+            border-radius: 50%;
+            top: -12px;
+            left: 17px;
+        }
+
+        .blood-drop::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: white;
+            bottom: -15px;
+            left: 25px;
+            border-radius: 5px;
+            animation: drop 2s infinite;
+        }
+
+        @keyframes drip {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes drop {
+            0% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(10px); opacity: 0.5; }
+            100% { transform: translateY(20px); opacity: 0; }
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 120px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: var(--dark-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(229, 62, 62, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .nav-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .section-header h2 {
+            color: var(--dark-color);
+            font-size: 1.8em;
+            position: relative;
+        }
+
+        .section-header h2::before {
+            content: '❤️';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(229, 62, 62, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .blood-group-card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s;
+        }
+
+        .blood-group-card:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .blood-group-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .form-group label i {
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(229, 62, 62, 0.4);
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+            width: auto;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        th:first-child {
+            border-radius: 15px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 15px 0 0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: rgba(229, 62, 62, 0.05);
+        }
+
+        .blood-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: white;
+        }
+
+        .badge-a { background: #f56565; }
+        .badge-b { background: #48bb78; }
+        .badge-ab { background: #4299e1; }
+        .badge-o { background: #9f7aea; }
+        .badge-rh { background: #ed8936; }
+
+        .priority-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .priority-high { background: #feb2b2; color: #742a2a; }
+        .priority-medium { background: #fbd38d; color: #744210; }
+        .priority-low { background: #9ae6b4; color: #22543d; }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            animation: slideInRight 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border-left: 5px solid #48bb78;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border-left: 5px solid #f56565;
+        }
+
+        .spinner {
+            border: 4px solid rgba(229, 62, 62, 0.1);
+            border-left-color: var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            color: var(--dark-color);
+            font-size: 0.9em;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .stats {
+                justify-content: center;
+            }
+            .logo h1 {
+                font-size: 1.5em;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .action-btn i {
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+<!-- Visiting Sheet / Splash Screen -->
+<div id="splashScreen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #667eea, #764ba2); z-index: 9999; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif;">
+    <div style="background: white; padding: 40px; border-radius: 20px; max-width: 400px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.3); text-align: center;">
+        <img src="ssit.png" alt="SSIT Logo" style="height: 80px; margin-bottom: 20px;">
+        <h2 style="color: #e53e3e; margin-bottom: 10px;">🩸 SSIT Blood Bank</h2>
+        <p style="color: #555; margin-bottom: 25px;">Please introduce yourself before entering</p>
+        
+        <form id="visitForm">
+            <div style="margin-bottom: 15px; text-align: left;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">👤 Your Name *</label>
+                <input type="text" id="visitorName" required style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+            </div>
+            
+            <div style="margin-bottom: 15px; text-align: left;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">📞 Contact (optional)</label>
+                <input type="tel" id="visitorPhone" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+            </div>
+            
+            <div style="margin-bottom: 25px; text-align: left;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">I am a:</label>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <label style="display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="visitorType" value="donor" checked> 🩸 Donor
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="visitorType" value="recipient"> 🚑 Recipient
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="visitorType" value="visitor"> 👁️ Visitor
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" style="background: linear-gradient(135deg, #e53e3e, #667eea); color: white; border: none; padding: 14px; width: 100%; border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.2s;">🚪 Enter Site</button>
+        </form>
+        
+        <p style="font-size: 12px; color: #999; margin-top: 20px;">Your information is stored only on this device.</p>
+    </div>
+</div>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <img src="ssit.png" alt="SSIT Logo" style="height: 60px;">
+                    <h1>SSIT BLOOD BANK</h1>
+                </div>
+                <div class="stats" id="headerStats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalDonors">0</div>
+                        <div class="stat-label">Hero Donors</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalRequests">0</div>
+                        <div class="stat-label">Need Help</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalUnits">0</div>
+                        <div class="stat-label">Units Ready</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <button class="nav-btn" onclick="showSection('contact')">📞 Contact Us</button>
+            <button class="nav-btn active" onclick="showSection('dashboard')">🏠 Dashboard</button>
+            <button class="nav-btn" onclick="showSection('donors')">👥 Our Donors</button>
+            <button class="nav-btn" onclick="showSection('requests')">🆘 Blood Requests</button>
+            <button class="nav-btn" onclick="showSection('inventory')">📦 Inventory</button>
+            <button class="nav-btn" onclick="showSection('register')">➕ Become a Donor</button>
+            <button class="nav-btn" onclick="showSection('requestBlood')">🚑 Request Blood</button>
+        </nav>
+
+        <div class="main-content">
+            <div id="alertContainer"></div>
+
+            <!-- Contact Us Section -->
+            <div id="contactSection" class="hidden">
+                <div class="section-header">
+                    <h2>Contact Us</h2>
+                    <span class="badge-a blood-badge">24/7 Emergency</span>
+                </div>
+
+                <div class="contact-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div class="contact-info">
+                        <div style="background: var(--light-color); padding: 25px; border-radius: 20px;">
+                            <h3 style="margin-bottom: 20px; color: var(--primary-color);">📍 Reach Us</h3>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                    <span style="font-size: 1.5em;">🚨</span>
+                                    <div>
+                                        <strong>Emergency</strong><br>
+                                        <a href="tel:108" style="color: var(--primary-color); font-size: 1.3em; font-weight: bold;">108</a>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                    <span style="font-size: 1.5em;">📞</span>
+                                    <div>
+                                        <strong>Helpline</strong><br>
+                                        <a href="tel:9632355963">9632355963</a>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                    <span style="font-size: 1.5em;">✉️</span>
+                                    <div>
+                                        <strong>Email</strong><br>
+                                        <a href="mailto:sshreenidhid@gmail.com">sshreenidhid@gmail.com</a>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                    <span style="font-size: 1.5em;">📍</span>
+                                    <div>
+                                        <strong>Address</strong><br>
+                                        SSIT TUMAKURU 572228 KARNATAKA
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 30px;">
+                                <h4 style="margin-bottom: 10px;">🕒 Operating Hours</h4>
+                                <p>Monday - Friday: 8:00 AM - 8:00 PM</p>
+                                <p>Saturday: 9:00 AM - 5:00 PM</p>
+                                <p>Sunday: Emergency Only</p>
+                            </div>
+                        </div>
+                    </div>
+
+<!-- Contact Form (corrected for Forminit) -->
+<div class="contact-form">
+    <div style="background: white; padding: 25px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+        <h3 style="margin-bottom: 20px; color: var(--primary-color);">📝 Send us a Message</h3>
+        <form id="contactForm">
+            <!-- Sender block: full name (use fi-sender-fullName) -->
+            <div class="form-group">
+                <label><i>👤</i> Your Name</label>
+                <input type="text" name="fi-sender-fullName" required placeholder="Enter your name">
+            </div>
+            <!-- Sender email -->
+            <div class="form-group">
+                <label><i>📧</i> Email Address</label>
+                <input type="email" name="fi-sender-email" required placeholder="Enter your email">
+            </div>
+            <!-- Sender phone (optional) -->
+            <div class="form-group">
+                <label><i>📞</i> Phone Number</label>
+                <input type="tel" name="fi-sender-phone" placeholder="Enter your phone (optional)">
+            </div>
+            <!-- Message as a text block -->
+            <div class="form-group">
+                <label><i>💬</i> Message</label>
+                <textarea name="fi-text-message" rows="5" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn">📨 Send Message</button>
+        </form>
+        <!-- Status div for feedback -->
+        <div id="contactFormStatus" style="margin-top: 15px;"></div>
+    </div>
+</div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=SSIT%20Tumakuru&output=embed" 
+                        width="100%" 
+                        height="300" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                    <span class="badge-a blood-badge">Last Updated: Just Now</span>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <span>🩸</span>
+                            <h3>Current Blood Stock</h3>
+                        </div>
+                        <div class="inventory-grid" id="inventoryGrid"></div>
+                    </div>
+                    <div class="dashboard-card" style="background: linear-gradient(135deg, #48bb78, #4299e1);">
+                        <div class="card-header">
+                            <span>🌟</span>
+                            <h3>Recent Heroes</h3>
+                        </div>
+                        <div id="recentDonors"></div>
+                    </div>
+                    <div class="dashboard-card" style="background: linear-gradient(135deg, #ed8936, #e53e3e);">
+                        <div class="card-header">
+                            <span>⚠️</span>
+                            <h3>Urgent Needs</h3>
+                        </div>
+                        <div id="urgentRequests"></div>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <div class="action-btn" onclick="showSection('register')">
+                        <span>➕</span><span>Register as Donor</span>
+                    </div>
+                    <div class="action-btn" onclick="showSection('requestBlood')">
+                        <span>🚑</span><span>Request Blood</span>
+                    </div>
+                    <div class="action-btn" onclick="showSection('inventory')">
+                        <span>📦</span><span>Check Inventory</span>
+                    </div>
+                    <div class="action-btn" onclick="showSection('donors')">
+                        <span>👥</span><span>View Donors</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donors Section -->
+            <div id="donorsSection" class="hidden">
+                <div class="section-header">
+                    <h2>Our Hero Donors</h2>
+                    <span class="badge-a blood-badge">Total: <span id="donorCount">0</span></span>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="donorSearch" placeholder="🔍 Search by name, blood group, or location...">
+                    <button onclick="searchDonors()">Search</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Blood Group</th>
+                                <th>Age</th>
+                                <th>Location</th>
+                                <th>Contact</th>
+                                <th>Last Donation</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donorsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Blood Requests Section -->
+            <div id="requestsSection" class="hidden">
+                <div class="section-header">
+                    <h2>Blood Requests</h2>
+                    <span class="badge-a blood-badge">Active: <span id="requestCount">0</span></span>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Blood Type</th>
+                                <th>Units</th>
+                                <th>Hospital</th>
+                                <th>Priority</th>
+                                <th>Required By</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inventory Section -->
+            <div id="inventorySection" class="hidden">
+                <div class="section-header">
+                    <h2>Blood Inventory</h2>
+                    <span class="badge-a blood-badge">Manage Stock</span>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card" style="background: linear-gradient(135deg, #4299e1, #667eea);">
+                        <div class="card-header">
+                            <span>➕</span>
+                            <h3>Add Blood Units</h3>
+                        </div>
+                        <form id="addInventoryForm">
+                            <div class="form-group">
+                                <label><i>🩸</i> Blood Group</label>
+                                <select id="bloodGroup" required style="background: rgba(255,255,255,0.2); color: white;">
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i>📦</i> Number of Units</label>
+                                <input type="number" id="units" min="1" required style="background: rgba(255,255,255,0.2); color: white;">
+                            </div>
+                            <div class="form-group">
+                                <label><i>📅</i> Expiry Date</label>
+                                <input type="date" id="expiryDate" required style="background: rgba(255,255,255,0.2); color: white;">
+                            </div>
+                            <button type="submit" class="btn" style="background: white; color: #4299e1;">Add to Inventory</button>
+                        </form>
+                    </div>
+                    <div style="background: white; padding: 25px; border-radius: 20px;">
+                        <h3 style="margin-bottom: 20px; color: var(--dark-color);">📊 Current Stock Levels</h3>
+                        <div id="inventoryDetails"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Donor Section -->
+            <div id="registerSection" class="hidden">
+                <div class="section-header">
+                    <h2>Become a Hero Donor</h2>
+                    <span class="badge-a blood-badge">Save Lives</span>
+                </div>
+                <div class="form-container">
+                    <div class="form-card">
+                        <form id="donorRegistrationForm">
+                            <div class="form-group">
+                                <label><i>👤</i> Full Name</label>
+                                <input type="text" id="donorName" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label><i>📅</i> Age (18-65)</label>
+                                <input type="number" id="donorAge" min="18" max="65" required placeholder="Enter your age">
+                            </div>
+                            <div class="form-group">
+                                <label><i>🩸</i> Blood Group</label>
+                                <select id="donorBloodGroup" required>
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i>📍</i> Location</label>
+                                <input type="text" id="donorLocation" required placeholder="Enter your city/location">
+                            </div>
+                            <div class="form-group">
+                                <label><i>📞</i> Contact Number</label>
+                                <input type="tel" id="donorContact" required placeholder="Enter your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label><i>📧</i> Email (Optional)</label>
+                                <input type="email" id="donorEmail" placeholder="Enter your email">
+                            </div>
+                            <div class="form-group">
+                                <label><i>📅</i> Last Donation Date (if any)</label>
+                                <input type="date" id="lastDonation">
+                            </div>
+                            <div class="form-group">
+                                <label><i>🏥</i> Medical Conditions</label>
+                                <textarea id="medicalConditions" rows="3" placeholder="List any medical conditions or 'None'"></textarea>
+                            </div>
+                            <button type="submit" class="btn">❤️ Register as Donor</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Request Blood Section -->
+            <div id="requestBloodSection" class="hidden">
+                <div class="section-header">
+                    <h2>Request Blood</h2>
+                    <span class="badge-a blood-badge">Emergency 24/7</span>
+                </div>
+                <div class="form-container">
+                    <div class="form-card">
+                        <form id="bloodRequestForm">
+                            <div class="form-group">
+                                <label><i>👤</i> Patient Name</label>
+                                <input type="text" id="patientName" required placeholder="Enter patient name">
+                            </div>
+                            <div class="form-group">
+                                <label><i>🩸</i> Blood Group Needed</label>
+                                <select id="requestBloodGroup" required>
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i>📦</i> Units Needed</label>
+                                <input type="number" id="unitsNeeded" min="1" max="10" required placeholder="Number of units">
+                            </div>
+                            <div class="form-group">
+                                <label><i>🏥</i> Hospital</label>
+                                <input type="text" id="hospital" required placeholder="Hospital name">
+                            </div>
+                            <div class="form-group">
+                                <label><i>⚡</i> Priority</label>
+                                <select id="priority" required>
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="emergency">🚨 Emergency</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i>👤</i> Contact Person</label>
+                                <input type="text" id="contactPerson" required placeholder="Contact person name">
+                            </div>
+                            <div class="form-group">
+                                <label><i>📞</i> Contact Phone</label>
+                                <input type="tel" id="contactPhone" required placeholder="Contact number">
+                            </div>
+                            <div class="form-group">
+                                <label><i>📅</i> Required By</label>
+                                <input type="date" id="requiredBy" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i>📝</i> Additional Notes</label>
+                                <textarea id="additionalNotes" rows="3" placeholder="Any additional information"></textarea>
+                            </div>
+                            <button type="submit" class="btn">🚑 Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made By SSIT MECHANICAL STUDENTS 3RD YEAR | © 2026 SSIT BLOOD BANK</p>
+            <p>Emergency: <a href="tel:108">108</a> | <a href="#" onclick="showSection('contact'); return false;">Contact Us</a> | <a href="#">Privacy Policy</a></p>
+        </footer>
+    </div>
+
+    <!-- Forminit SDK (must be loaded before using it) -->
+    <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+
+    <script>
+        // =============================================
+        // BLOOD BANK DATA
+        // =============================================
+        const ORGANIZATION_NAME = "Siddartha Blood Bank";
+        const CONTACT_NUMBER = "+91 9632355963";
+        const EMERGENCY_NUMBER = "108";
+        const ADDRESS = "Sri Siddartha Institute of Technology, TUMKUR 572105, Karnataka";
+
+        // Default sample data
+        let donors = [
+            { id: 1, name: 'John Doe', age: 28, bloodGroup: 'A+', location: 'New York', contact: '123-456-7890', email: 'john@example.com', lastDonation: '2024-01-15', status: 'available', medicalConditions: 'None' },
+            { id: 2, name: 'Jane Smith', age: 32, bloodGroup: 'O-', location: 'Los Angeles', contact: '098-765-4321', email: 'jane@example.com', lastDonation: '2024-02-20', status: 'available', medicalConditions: 'None' },
+            { id: 3, name: 'Mike Johnson', age: 25, bloodGroup: 'B+', location: 'Chicago', contact: '555-123-4567', email: 'mike@example.com', lastDonation: '2023-12-10', status: 'available', medicalConditions: 'None' },
+            { id: 4, name: 'Sarah Williams', age: 35, bloodGroup: 'AB+', location: 'Houston', contact: '777-888-9999', email: 'sarah@example.com', lastDonation: '2024-02-28', status: 'available', medicalConditions: 'None' }
+        ];
+
+        let bloodRequests = [
+            { id: 1, patientName: 'Alice Brown', bloodGroup: 'A+', units: 2, hospital: 'City Hospital', priority: 'high', requestDate: '2024-03-01', status: 'pending', requiredBy: '2024-03-05', contactPerson: 'Bob Brown', contactPhone: '111-222-3333' },
+            { id: 2, patientName: 'Charlie Wilson', bloodGroup: 'O-', units: 3, hospital: 'General Hospital', priority: 'emergency', requestDate: '2024-03-02', status: 'pending', requiredBy: '2024-03-03', contactPerson: 'Diana Wilson', contactPhone: '444-555-6666' },
+            { id: 3, patientName: 'Emma Davis', bloodGroup: 'B+', units: 1, hospital: 'Children\'s Hospital', priority: 'medium', requestDate: '2024-03-03', status: 'pending', requiredBy: '2024-03-10', contactPerson: 'Robert Davis', contactPhone: '777-888-9999' }
+        ];
+
+        let inventory = [
+            { bloodGroup: 'A+', units: 15, expiryDate: '2024-04-15' },
+            { bloodGroup: 'A-', units: 8, expiryDate: '2024-04-10' },
+            { bloodGroup: 'B+', units: 12, expiryDate: '2024-04-20' },
+            { bloodGroup: 'B-', units: 6, expiryDate: '2024-04-05' },
+            { bloodGroup: 'AB+', units: 5, expiryDate: '2024-04-12' },
+            { bloodGroup: 'AB-', units: 3, expiryDate: '2024-04-08' },
+            { bloodGroup: 'O+', units: 20, expiryDate: '2024-04-25' },
+            { bloodGroup: 'O-', units: 10, expiryDate: '2024-04-18' }
+        ];
+
+        // =============================================
+        // PERSISTENCE FUNCTIONS (localStorage)
+        // =============================================
+        function saveToLocalStorage() {
+            localStorage.setItem('bloodbank_donors', JSON.stringify(donors));
+            localStorage.setItem('bloodbank_requests', JSON.stringify(bloodRequests));
+            localStorage.setItem('bloodbank_inventory', JSON.stringify(inventory));
+        }
+
+        function loadFromLocalStorage() {
+            const storedDonors = localStorage.getItem('bloodbank_donors');
+            const storedRequests = localStorage.getItem('bloodbank_requests');
+            const storedInventory = localStorage.getItem('bloodbank_inventory');
+
+            if (storedDonors) donors = JSON.parse(storedDonors);
+            if (storedRequests) bloodRequests = JSON.parse(storedRequests);
+            if (storedInventory) inventory = JSON.parse(storedInventory);
+        }
+
+        // Load saved data (will override defaults if exists)
+        loadFromLocalStorage();
+// Visiting Sheet handling
+(function() {
+    const splash = document.getElementById('splashScreen');
+    const visitForm = document.getElementById('visitForm');
+    
+    // Check if already visited in this session (or you can use localStorage for longer)
+    if (localStorage.getItem('bloodbank_visited')) {
+        splash.style.display = 'none';
+    } else {
+        splash.style.display = 'flex'; // ensure it's visible
+    }
+    
+    visitForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('visitorName').value.trim();
+        if (!name) {
+            alert('Please enter your name.');
+            return;
+        }
+        
+        const phone = document.getElementById('visitorPhone').value.trim();
+        const visitorType = document.querySelector('input[name="visitorType"]:checked').value;
+        
+        // Optionally store the visit info (you can save it to localStorage if needed)
+        const visitRecord = {
+            name: name,
+            phone: phone || 'Not provided',
+            type: visitorType,
+            timestamp: new Date().toISOString()
+        };
+        localStorage.setItem('bloodbank_last_visit', JSON.stringify(visitRecord));
+        
+        // Mark as visited so splash doesn't show again
+        localStorage.setItem('bloodbank_visited', 'true');
+        
+        // Hide splash
+        splash.style.display = 'none';
+    });
+})();
+
+        // =============================================
+        // APP FUNCTIONS
+        // =============================================
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            const emoji = type === 'success' ? '✅' : '❌';
+            alert.innerHTML = `${emoji} ${message}`;
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('donorsSection').classList.add('hidden');
+            document.getElementById('requestsSection').classList.add('hidden');
+            document.getElementById('inventorySection').classList.add('hidden');
+            document.getElementById('registerSection').classList.add('hidden');
+            document.getElementById('requestBloodSection').classList.add('hidden');
+            document.getElementById('contactSection').classList.add('hidden');
+
+            // Show selected section
+            document.getElementById(sectionId + 'Section').classList.remove('hidden');
+
+            // Update active nav button
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes('Dashboard') && sectionId === 'dashboard') btn.classList.add('active');
+                if (btn.textContent.includes('Donors') && sectionId === 'donors') btn.classList.add('active');
+                if (btn.textContent.includes('Requests') && sectionId === 'requests') btn.classList.add('active');
+                if (btn.textContent.includes('Inventory') && sectionId === 'inventory') btn.classList.add('active');
+                if (btn.textContent.includes('Become') && sectionId === 'register') btn.classList.add('active');
+                if (btn.textContent.includes('Request') && sectionId === 'requestBlood') btn.classList.add('active');
+                if (btn.textContent.includes('Contact') && sectionId === 'contact') btn.classList.add('active');
+            });
+
+            // Refresh data if needed
+            if (sectionId === 'dashboard') updateDashboard();
+            else if (sectionId === 'donors') displayDonors();
+            else if (sectionId === 'requests') displayRequests();
+            else if (sectionId === 'inventory') displayInventory();
+
+            updateHeaderStats();
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('totalDonors').textContent = donors.length;
+            document.getElementById('totalRequests').textContent = bloodRequests.length;
+            document.getElementById('donorCount').textContent = donors.length;
+            document.getElementById('requestCount').textContent = bloodRequests.length;
+            const totalUnits = inventory.reduce((sum, item) => sum + item.units, 0);
+            document.getElementById('totalUnits').textContent = totalUnits;
+        }
+
+        function updateDashboard() {
+            // Inventory grid
+            const inventoryGrid = document.getElementById('inventoryGrid');
+            inventoryGrid.innerHTML = '';
+            inventory.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'blood-group-card';
+                card.innerHTML = `<h3>${item.bloodGroup}</h3><p style="font-size:1.2em; font-weight:bold;">${item.units} units</p><small>Exp: ${item.expiryDate}</small>`;
+                inventoryGrid.appendChild(card);
+            });
+
+            // Recent donors (last 3)
+            const recentDonorsDiv = document.getElementById('recentDonors');
+            recentDonorsDiv.innerHTML = '';
+            donors.slice(-3).reverse().forEach(donor => { // show newest first
+                const donorItem = document.createElement('div');
+                donorItem.style.marginBottom = '12px'; donorItem.style.padding = '12px'; donorItem.style.background = 'rgba(255,255,255,0.2)'; donorItem.style.borderRadius = '10px';
+                donorItem.innerHTML = `<div style="display:flex; align-items:center; gap:10px;"><span style="font-size:1.5em;">🩸</span><div><strong>${donor.name}</strong><br><small>${donor.bloodGroup} | Last: ${donor.lastDonation || 'Never'}</small></div></div>`;
+                recentDonorsDiv.appendChild(donorItem);
+            });
+
+            // Urgent requests
+            const urgentRequestsDiv = document.getElementById('urgentRequests');
+            urgentRequestsDiv.innerHTML = '';
+            const urgent = bloodRequests.filter(r => r.priority === 'high' || r.priority === 'emergency').slice(0,3);
+            urgent.forEach(request => {
+                const reqItem = document.createElement('div');
+                reqItem.style.marginBottom = '12px'; reqItem.style.padding = '12px'; reqItem.style.background = 'rgba(255,255,255,0.2)'; reqItem.style.borderRadius = '10px';
+                reqItem.innerHTML = `<div style="display:flex; align-items:center; gap:10px;"><span style="font-size:1.5em;">🚨</span><div><strong>${request.patientName}</strong><br><small>${request.bloodGroup} (${request.units} units) | ${request.hospital}</small></div></div>`;
+                urgentRequestsDiv.appendChild(reqItem);
+            });
+        }
+
+        function displayDonors(filteredDonors = null) {
+            const tableBody = document.getElementById('donorsTableBody');
+            const donorsToShow = filteredDonors || donors;
+            tableBody.innerHTML = '';
+            donorsToShow.forEach(donor => {
+                let bloodClass = 'blood-badge ';
+                if (donor.bloodGroup.includes('A')) bloodClass += 'badge-a';
+                else if (donor.bloodGroup.includes('B')) bloodClass += 'badge-b';
+                else if (donor.bloodGroup.includes('AB')) bloodClass += 'badge-ab';
+                else if (donor.bloodGroup.includes('O')) bloodClass += 'badge-o';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${donor.name}</strong></td>
+                    <td><span class="${bloodClass}">${donor.bloodGroup}</span></td>
+                    <td>${donor.age}</td>
+                    <td>${donor.location}</td>
+                    <td>${donor.contact}</td>
+                    <td>${donor.lastDonation || 'Never'}</td>
+                    <td><span class="priority-badge priority-low">Available</span></td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function displayRequests() {
+            const tableBody = document.getElementById('requestsTableBody');
+            tableBody.innerHTML = '';
+            bloodRequests.forEach(request => {
+                let priorityClass = 'priority-badge ';
+                if (request.priority === 'emergency') priorityClass += 'priority-high';
+                else if (request.priority === 'high') priorityClass += 'priority-high';
+                else if (request.priority === 'medium') priorityClass += 'priority-medium';
+                else priorityClass += 'priority-low';
+                let priorityText = request.priority.toUpperCase();
+                if (request.priority === 'emergency') priorityText = '🚨 EMERGENCY';
+                let bloodClass = 'blood-badge ';
+                if (request.bloodGroup.includes('A')) bloodClass += 'badge-a';
+                else if (request.bloodGroup.includes('B')) bloodClass += 'badge-b';
+                else if (request.bloodGroup.includes('AB')) bloodClass += 'badge-ab';
+                else if (request.bloodGroup.includes('O')) bloodClass += 'badge-o';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${request.patientName}</strong></td>
+                    <td><span class="${bloodClass}">${request.bloodGroup}</span></td>
+                    <td>${request.units}</td>
+                    <td>${request.hospital}</td>
+                    <td><span class="${priorityClass}">${priorityText}</span></td>
+                    <td>${request.requiredBy}</td>
+                    <td><span class="priority-badge priority-medium">Pending</span></td>
+                    <td><button onclick="fulfillRequest(${request.id})" style="padding:8px 15px; background:var(--primary-color); color:white; border:none; border-radius:8px; cursor:pointer;">✅ Fulfill</button></td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function displayInventory() {
+            const inventoryDetails = document.getElementById('inventoryDetails');
+            inventoryDetails.innerHTML = '';
+            inventory.forEach(item => {
+                let statusColor = '#48bb78';
+                if (item.units < 5) statusColor = '#f56565';
+                else if (item.units < 10) statusColor = '#ed8936';
+                const div = document.createElement('div');
+                div.style.marginBottom = '15px'; div.style.padding = '15px'; div.style.background = '#f8f9fa'; div.style.borderRadius = '12px'; div.style.border = '1px solid #e0e0e0';
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div><span style="font-size:1.3em; font-weight:bold;">${item.bloodGroup}</span><br><small>Expires: ${item.expiryDate}</small></div>
+                        <div style="text-align:right;"><span style="font-size:2em; font-weight:bold; color:${statusColor};">${item.units}</span> units</div>
+                    </div>
+                    <div style="margin-top:10px; height:5px; background:#e0e0e0; border-radius:5px;"><div style="height:5px; width:${(item.units/30)*100}%; background:${statusColor}; border-radius:5px;"></div></div>
+                `;
+                inventoryDetails.appendChild(div);
+            });
+        }
+
+        function searchDonors() {
+            const term = document.getElementById('donorSearch').value.toLowerCase();
+            const filtered = donors.filter(d => d.name.toLowerCase().includes(term) || d.bloodGroup.toLowerCase().includes(term) || d.location.toLowerCase().includes(term));
+            displayDonors(filtered);
+        }
+
+        function fulfillRequest(requestId) {
+            const request = bloodRequests.find(r => r.id === requestId);
+            if (!request) return;
+            const inventoryItem = inventory.find(i => i.bloodGroup === request.bloodGroup);
+            if (inventoryItem && inventoryItem.units >= request.units) {
+                inventoryItem.units -= request.units;
+                bloodRequests = bloodRequests.filter(r => r.id !== requestId);
+                saveToLocalStorage(); // persist
+                showAlert(`✅ Request fulfilled! ${request.units} units of ${request.bloodGroup} allocated.`, 'success');
+                displayRequests();
+                updateDashboard();
+                updateHeaderStats();
+                displayInventory();
+            } else {
+                showAlert(`❌ Insufficient ${request.bloodGroup} blood units available!`, 'error');
+            }
+        }
+
+        // =============================================
+        // EVENT LISTENERS
+        // =============================================
+        document.getElementById('donorRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newDonor = {
+                id: donors.length + 1,
+                name: document.getElementById('donorName').value,
+                age: parseInt(document.getElementById('donorAge').value),
+                bloodGroup: document.getElementById('donorBloodGroup').value,
+                location: document.getElementById('donorLocation').value,
+                contact: document.getElementById('donorContact').value,
+                email: document.getElementById('donorEmail').value,
+                lastDonation: document.getElementById('lastDonation').value || null,
+                medicalConditions: document.getElementById('medicalConditions').value || 'None',
+                status: 'available'
+            };
+            donors.push(newDonor);
+            saveToLocalStorage(); // persist
+            showAlert('🎉 Thank you for registering as a blood donor! You are a hero!', 'success');
+            this.reset();
+            updateDashboard();
+            updateHeaderStats();
+            displayDonors();
+            showSection('donors');
+        });
+
+        document.getElementById('bloodRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newRequest = {
+                id: bloodRequests.length + 1,
+                patientName: document.getElementById('patientName').value,
+                bloodGroup: document.getElementById('requestBloodGroup').value,
+                units: parseInt(document.getElementById('unitsNeeded').value),
+                hospital: document.getElementById('hospital').value,
+                priority: document.getElementById('priority').value,
+                requestDate: new Date().toISOString().split('T')[0],
+                requiredBy: document.getElementById('requiredBy').value,
+                status: 'pending',
+                contactPerson: document.getElementById('contactPerson').value,
+                contactPhone: document.getElementById('contactPhone').value,
+                additionalNotes: document.getElementById('additionalNotes').value
+            };
+            bloodRequests.push(newRequest);
+            saveToLocalStorage(); // persist
+            showAlert('📝 Blood request submitted successfully! We\'ll contact you soon.', 'success');
+            this.reset();
+            updateDashboard();
+            updateHeaderStats();
+            displayRequests();
+            showSection('requests');
+        });
+
+        document.getElementById('addInventoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const bloodGroup = document.getElementById('bloodGroup').value;
+            const units = parseInt(document.getElementById('units').value);
+            const expiryDate = document.getElementById('expiryDate').value;
+            const existing = inventory.find(i => i.bloodGroup === bloodGroup);
+            if (existing) {
+                existing.units += units;
+                existing.expiryDate = expiryDate;
+            } else {
+                inventory.push({ bloodGroup, units, expiryDate });
+            }
+            saveToLocalStorage(); // persist
+            showAlert(`📦 Added ${units} units of ${bloodGroup} to inventory!`, 'success');
+            this.reset();
+            displayInventory();
+            updateDashboard();
+            updateHeaderStats();
+        });
+
+        // =============================================
+        // FORMINIT CONTACT FORM HANDLER
+        // =============================================
+        if (typeof Forminit !== 'undefined') {
+            const forminit = new Forminit();
+            const contactForm = document.getElementById('contactForm');
+            const statusDiv = document.getElementById('contactFormStatus');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    statusDiv.innerHTML = '';
+                    statusDiv.className = '';
+                    const formData = new FormData(contactForm);
+                    const { data, redirectUrl, error } = await forminit.submit('psvmq5wprmk', formData);
+                    if (error) {
+                        statusDiv.className = 'alert alert-error';
+                        statusDiv.innerHTML = `❌ ${error.message || 'Submission failed. Please try again.'}`;
+                        console.error('Forminit error:', error);
+                    } else {
+                        statusDiv.className = 'alert alert-success';
+                        statusDiv.innerHTML = '✅ Message sent successfully! We\'ll respond shortly.';
+                        contactForm.reset();
+                    }
+                });
+            }
+        } else {
+            console.warn('Forminit SDK not loaded.');
+        }
+
+        // =============================================
+        // INITIALISE UI
+        // =============================================
+        updateHeaderStats();
+        updateDashboard();
+        displayDonors();
+        displayRequests();
+
+        // Auto-refresh dashboard every 30 sec
+        setInterval(() => {
+            if (!document.getElementById('dashboardSection').classList.contains('hidden')) {
+                updateDashboard();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
